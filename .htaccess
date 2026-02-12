@@ -1,0 +1,18 @@
+# Prevent directory browsing
+Options -Indexes
+
+# Protect sensitive files
+<FilesMatch "^\.">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Protect config files
+<Files "config/database.php">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Enable error pages
+ErrorDocument 404 /404.php
+ErrorDocument 403 /403.php
